@@ -6,6 +6,7 @@ import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 type RootStackParamList = {
     Home: undefined;
     Card: undefined;
+    PokemonCard: undefined;
 };
 
 type NavigationProp = NativeStackNavigationProp<RootStackParamList>;
@@ -44,13 +45,21 @@ export default function HomeScreen() {
             <Animated.Image style={backgroundStyle} source={require('../assets/wallp.jpeg')} />
             <Animated.Image style={[styles.foreground, foregroundStyle]} source={require('../assets/mikkueren.png')} />
 
-            {/* Floating Button */}
+            {/* Navigation Buttons */}
             <TouchableOpacity
-                style={styles.floatingButton}
+                style={[styles.floatingButton, styles.leftButton]}
                 onPress={() => navigation.navigate('Card')}
                 activeOpacity={0.8}
             >
-                <Animated.Text style={styles.buttonText}>→</Animated.Text>
+                <Animated.Text style={styles.buttonText}>C</Animated.Text>
+            </TouchableOpacity>
+
+            <TouchableOpacity
+                style={[styles.floatingButton, styles.rightButton]}
+                onPress={() => navigation.navigate('PokemonCard')}
+                activeOpacity={0.8}
+            >
+                <Animated.Text style={styles.buttonText}>P</Animated.Text>
             </TouchableOpacity>
         </View>
     );
@@ -71,7 +80,6 @@ const styles = StyleSheet.create({
     floatingButton: {
         position: 'absolute',
         bottom: 40,
-        right: 30,
         width: 60,
         height: 60,
         borderRadius: 30,
@@ -84,8 +92,14 @@ const styles = StyleSheet.create({
         shadowRadius: 8,
         elevation: 8,
     },
+    leftButton: {
+        left: 30,
+    },
+    rightButton: {
+        right: 30,
+    },
     buttonText: {
-        fontSize: 28,
+        fontSize: 20,
         fontWeight: 'bold',
         color: '#000',
     },
